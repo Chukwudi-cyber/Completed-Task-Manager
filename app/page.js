@@ -9,7 +9,6 @@ export default function Home() {
     const [search, setSearch] = useState("");
     const [filter, setFilter] = useState("all");
     const [notification, setNotification] = useState("")
-    const [sortBy, setSortBy] = useState("newest");
 
 useEffect(() => {
     const savedTasks = localStorage.getItem("tasks");
@@ -96,27 +95,7 @@ useEffect(() => {
         return matchesSearch;
     })
 
-    const sortedTasks = [...filteredTasks].sort((a, b) => {
-        if (sortBy === "priority") {
-            const priorityOrder = {
-                High: 1,
-                Medium: 2,
-                Low: 3,
-            };
-
-            return priorityOrder[a.priority] - priorityOrder[b.priority];
-        }
-
-        if (sortBy === "dueDate") {
-            if (!a.dueDate) return 1;
-            if (!b.dueDate) return -1;
-
-            return new Date(a.dueDate) - new Date(b.dueDate);
-        }
-
-        return 0;
-
-    })
+    
     return (
         <div className="min-h-screen max-w-full overflow-hidden bg-blue-50 py-8 px-2 sm:px-4">
             <div className="w-full max-w-4xl mx-auto bg-white p-4 sm:p-6 md:p-8 rounded-3xl shadow-sm overflow-hidden ">
@@ -169,14 +148,9 @@ useEffect(() => {
                 <button onClick={() => setFilter("all")}className={`px-4 py-2 rounded-lg ${filter === "all" ? "bg-blue-600 text-white" : "bg-gray-200 text-black"}`}>All</button>
                 <button onClick={() => setFilter("pending")} className={`px-4 py-2 rounded-lg ${filter === "pending" ? "bg-yellow-500 text-white" : "bg-gray-200 text-black"}`}>Pending</button>
                 <button onClick={() => setFilter("completed")} className={`px-4 py-2 rounded-lg ${filter === "completed" ? "bg-green-600 text-white" : "bg-gray-200 text-black"}`}> Completed</button>
-                <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="w-full sm:w-auto border rounded-lg px-4 py-2 text-black">
-                     <option value="newest">Newest</option>
-                     <option value="priority">Priority</option>
-                     <option value="dueDate">Due Date</option>
-                </select>
             </div>
             <TaskList 
-            tasks={sortedTasks}
+            tasks={filteredTasks}
             deletetask={deletetask}
             completeTask={completeTask}/> 
             </div>

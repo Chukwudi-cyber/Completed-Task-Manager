@@ -5,7 +5,6 @@ const TaskForm = ({addTask}) => {
   const [task, setTask] = useState("");
   const [description, setDescription] = useState("");
   const [priority, setPriority] = useState("Low")
-  const [dueDate, setDueDate] = useState("")
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -15,12 +14,10 @@ const TaskForm = ({addTask}) => {
       text:task,
       description: description,
       priority,
-      dueDate:dueDate,
     });
 
     setTask("");
     setDescription("")
-    setDueDate("");
     setPriority("Low");
   };
   return (
@@ -29,7 +26,6 @@ const TaskForm = ({addTask}) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
 
         <input type="text" placeholder='What needs to be done?' value={task} onChange={(e) => setTask(e.target.value)} className="w-full min-w-0 border border-gray-200 text-black bg-gray-50 rounded-xl px-4 py-3 outline-none placeholder-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"/>
-        <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className="w-full min-w-0 min-w-full appearance-none border border-gray-200 bg-gray-50 rounded-xl px-4 py-3 text-gray-600 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"></input>
         
            
         
